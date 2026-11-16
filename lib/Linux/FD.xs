@@ -61,7 +61,8 @@ static clockid_t S_get_clock(pTHX_ SV* clock, const char* funcname) {
 static SV* S_io_fdopen(pTHX_ int fd, const char* classname, char type) {
 	PerlIO* pio = PerlIO_fdopen(fd, "r");
 	GV* gv = newGVgen(classname);
-	SV* ret = newRV_noinc((SV*)gv);
+	SV* ret = newRV_inc((SV*)gv);
+	hv_delete(GvSTASH(gv), GvNAME(gv), GvNAMELEN(gv), G_DISCARD);
 	IO* io = GvIOn(gv);
 	HV* stash = gv_stashpv(classname, FALSE);
 	IoTYPE(io) = type;
