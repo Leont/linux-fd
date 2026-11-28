@@ -1,8 +1,3 @@
-#ifndef _GNU_SOURCE
-#	define _GNU_SOURCE
-#endif
-#define GNU_STRERROR_R
-
 #include <string.h>
 
 #include <sys/eventfd.h>
