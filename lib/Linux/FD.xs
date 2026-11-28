@@ -276,7 +276,7 @@ void get_timeout(Fd timerfd)
 		if (timerfd_gettime(timerfd, &value) == -1)
 			die_sys("Couldn't get_timeout: %s");
 		mXPUSHn(timespec_to_nv(&value.it_value));
-		if (GIMME_V == G_ARRAY)
+		if (GIMME_V == G_LIST)
 			mXPUSHn(timespec_to_nv(&value.it_interval));
 
 SV* set_timeout(Fd timerfd, struct timespec new_value, struct timespec new_interval = NEVER, bool abstime = FALSE)
@@ -288,7 +288,7 @@ SV* set_timeout(Fd timerfd, struct timespec new_value, struct timespec new_inter
 		if (timerfd_settime(timerfd, (abstime ? TIMER_ABSTIME : 0), &new_itimer, &old_itimer) == -1)
 			die_sys("Couldn't set_timeout: %s");
 		mXPUSHn(timespec_to_nv(&old_itimer.it_value));
-		if (GIMME_V == G_ARRAY)
+		if (GIMME_V == G_LIST)
 			mXPUSHn(timespec_to_nv(&old_itimer.it_interval));
 
 IV receive(Fd timerfd)
